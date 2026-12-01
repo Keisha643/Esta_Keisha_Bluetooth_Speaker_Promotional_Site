@@ -9,15 +9,16 @@
 </head>
 
 <body>
+
+
     <!-- HEADER -->
-    <div class="grid-con center grid-con">
+    <div class="grid-con center-grid-con">
         <header class="col-span-full" id="main-header">
         <nav class="navbar">
-            <!-- <img src="images/26Audio-Logo-White-Line-02.svg" id="logo"> -->
-
             <ul>
                 <li><a href="#overview">Overview</a></li>
                 <li><a href="#viewer">3D View</a></li>
+                <li><a href="#xray">X-Ray</a></li>
                 <li><a href="#features">Features</a></li>
                 <li><a href="#specs">Specs</a></li>
             </ul>
@@ -28,18 +29,10 @@
 
     <!-- HERO SECTION -->
     <section class="hero" id="overview">
-
         <div class="hero-content">
-            <h2>Experience Sound Without Limits</h2>
-            <p>
-                The 26Audio Bluetooth Speaker delivers rich bass,
-                crystal-clear highs, and all-day battery life
-                in a sleek portable design.
-            </p>
-
-            <a href="#viewer" class="btn">
-                Explore in 3D
-            </a>
+            <h1>Experience Sound Without Limits</h1>
+            <p>The 26Audio Bluetooth Speaker delivers rich bass, crystal-clear highs, and all-day battery life in a sleek portable design.</p>
+            <a href="#viewer" class="btn">Explore in 3D</a>
         </div>
     </section>
 
@@ -47,12 +40,7 @@
     <!-- PRODUCT INTRO -->
     <section class="intro">
         <h2>Designed for Every Moment</h2>
-        <p>
-            Whether you're relaxing at home, studying,
-            hosting friends, or heading outdoors,
-            the 26Audio speaker delivers immersive sound
-            wherever you go.
-        </p>
+        <p>Whether you're relaxing at home, studying, hosting friends, or heading outdoors, the 26Audio speaker delivers immersive sound wherever you go.</p>
     </section>
 
 
@@ -61,7 +49,7 @@
         <h2>Interactive 3D Viewer</h2>
         <div class="grid-con center-grid-con">
 
-            <section class="col-span-full">
+            <div class="col-span-full">
             <model-viewer src="model/26Audio_Bluetooth_Speaker.gltf" ar ar-modes="scene-viewer webxr quick-look" camera-controls tone-mapping="neutral" poster="images/poster.webp" shadow-intensity="1" camera-orbit="415.3deg 68.55deg 10.12m" field-of-view="30deg">
 
     <!-- HOTSPOT 1 -->
@@ -99,12 +87,7 @@
         <div class="update-bar"></div>
     </div>
 </model-viewer>
-
-                    <div class="progress-bar hide" slot="progress-bar">
-                        <div class="update-bar"></div>
-                    </div>
-
-            </section>
+</div>
         </div>
     </section>
 
@@ -153,76 +136,77 @@
     </section>
 
 
-    <!-- FEATURES -->
+    <!-- FEATURES AJAX -->
     <section id="features" class="features">
-
         <h2>Key Features</h2>
 
-        <div class="feature-grid">
-
-            <div class="feature-card">
-                <h3>24 Hour Battery</h3>
-                <p>Extended playback for all-day listening.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3>Bluetooth 5.3</h3>
-                <p>Faster pairing and stable wireless connections.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3>Stereo Sound</h3>
-                <p>Immersive and room-filling audio.</p>
-            </div>
-
-            <div class="feature-card">
-                <h3>Portable Design</h3>
-                <p>Take your music anywhere.</p>
-            </div>
-
+        <!-- Loading State -->
+        <div class="loading-container"
+            id="features-loading">
+            <div class="spinner"></div>
+            <p>Loading Features...</p>
         </div>
 
+        <!-- Error State -->
+        <div class="error-message hidden"
+            id="features-error">
+            Unable to load speaker features.
+        </div>
+
+        <!-- Populated by Fetch -->
+        <div class="feature-grid"
+            id="feature-container">
+        </div>
     </section>
 
-    
-    <!-- TECH SPECS -->
-    <section id="specs" class="specs">
 
+    <!-- SPECS AJAX -->
+    <section id="specs" class="specs">
         <h2>Technical Specifications</h2>
 
-        <div class="spec-box">
-
-            <p><strong>Wireless Connectivity:</strong> Bluetooth</p>
-            <p><strong>Charging:</strong> USB-C</p>
-            <p><strong>Battery:</strong> Rechargeable</p>
-            <p><strong>Audio System:</strong> Tweeter + Woofer</p>
-            <p><strong>Controls:</strong> Power, Volume, Playback</p>
-
+        <!-- Loading State -->
+        <div class="loading-container" id="specs-loading">
+        <div class="spinner"></div>
+            <p>Loading Specifications...</p>
         </div>
 
+        <!-- Error State -->
+        <div class="error-message hidden" id="specs-error">Unable to load specifications.</div>
+
+        <!-- Populated by Fetch -->
+        <div class="spec-box" id="specs-container"></div>
     </section>
 
 
     <!-- CTA -->
     <section class="cta">
-
         <h2>Ready to Hear the Difference?</h2>
-        <p>
-            Explore cutting-edge wireless audio with 26Audio.
-        </p>
+        <p>Explore cutting-edge wireless audio with 26Audio.</p>
 
-        <button class="buy-btn">
-            Learn More
-        </button>
+        <button class="buy-btn">Learn More</button>
     </section>
 
 
     <!-- FOOTER -->
     <footer>
-        <p>
-            © 2026 26Audio. All Rights Reserved.
-        </p>
+        <p>© 2026 26Audio. All Rights Reserved.</p>
     </footer>
+
+
+    <!-- TEMPLATES FOR AJAX -->
+    <template id="feature-template">
+        <div class="feature-card">
+            <h3 class="feature-title"></h3>
+            <p class="feature-description"></p>
+        </div>
+    </template>
+
+    <template id="spec-template">
+        <div class="spec-item">
+            <span class="spec-label"></span>
+            <span class="spec-value"></span>
+        </div>
+    </template>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.0/gsap.min.js"></script>
 

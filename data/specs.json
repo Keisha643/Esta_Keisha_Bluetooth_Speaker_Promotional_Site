@@ -1,0 +1,34 @@
+[
+    {
+        "label": "Wireless Connectivity",
+        "value": "Bluetooth 5.3"
+    },
+    {
+        "label": "Charging Port",
+        "value": "USB-C"
+    },
+    {
+        "label": "Battery Life",
+        "value": "Up to 24 Hours"
+    },
+    {
+        "label": "Audio Drivers",
+        "value": "Woofer + Tweeter"
+    },
+    {
+        "label": "Playback Control",
+        "value": "Power, Volume, Play/Pause"
+    },
+    {
+        "label": "Voice Assistant",
+        "value": "Supported"
+    },
+    {
+        "label": "Wireless Range",
+        "value": "10 m"
+    },
+    {
+        "label": "Speaker Type",
+        "value": "Portable Bluetooth Speaker"
+    }
+]
