@@ -2,11 +2,13 @@ body {
     background-color: #0d0630;
     color: #8bbeb2;
     font-family: Arial, Helvetica, sans-serif;
+    margin: 50px;
 }
 
 h1, h2, h3 {
     padding: 30px;
     padding-bottom: 40px;
+    color: #caac4b;
 }
 
 p {
@@ -45,7 +47,7 @@ p {
 }
 
 .navbar a {
-    color: white;
+    color: #8bbeb2;
     text-decoration: none;
     font-weight: 600;
     transition: all 0.3s ease;
@@ -53,6 +55,10 @@ p {
 
 .navbar a:hover {
     color: #00bfff;
+}
+
+#logo img {
+    margin-left: 20px;
 }
 
 model-viewer {
@@ -159,7 +165,7 @@ opacity: 0;
     background: #00bfff;
     color: #0d0630;
     border: none;
-    border-radius: 50px;
+    border-radius: 15px;
     text-decoration: none;
     transition: all 0.3s ease;
     cursor: pointer;
@@ -230,7 +236,7 @@ footer p {
     color: #0d0630;
     font-size: 0.9px;
     letter-spacing: 1px;
-    margin: 0;
+    margin: 15px;
 }
 
 
